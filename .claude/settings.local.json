@@ -18,7 +18,8 @@
       "Read(//c/Users/justi/AppData/Roaming/Claude/**)",
       "Bash(bun --version)",
       "Bash(where bun:*)",
-      "Read(//c/Users/justi/AppData/Local/Microsoft/WinGet/Links//**)"
+      "Read(//c/Users/justi/AppData/Local/Microsoft/WinGet/Links//**)",
+      "Bash(bun -e ':*)"
     ]
   }
 }

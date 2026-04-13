@@ -38,6 +38,12 @@ import {
   handleQuery,
 } from "./src/tools/metadata.js";
 
+// Visualisation tools
+import {
+  sfDependencyMapSchema,
+  handleDependencyMap,
+} from "./src/tools/visualize.js";
+
 // ── Tool registry ─────────────────────────────────────────────────────────────
 
 const TOOLS = [
@@ -110,6 +116,14 @@ const TOOLS = [
       "Execute a read-only SOQL SELECT query against the org's data API or Tooling API. Useful for exploring data alongside dependency information.",
     inputSchema: zodToJsonSchema(sfQuerySchema),
   },
+
+  // -- Visualisation --
+  {
+    name: "sf_dependency_map",
+    description:
+      "Generate an SVG dependency map from the results of sf_field_dependencies or sf_component_dependencies. Pass the focus component and arrays of dependents/references to produce a hub-and-spoke diagram colour-coded by metadata type. Returns raw SVG markup.",
+    inputSchema: zodToJsonSchema(sfDependencyMapSchema),
+  },
 ] as const;
 
 type ToolName = (typeof TOOLS)[number]["name"];
@@ -163,6 +177,10 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         return await handleListMetadata(sfListMetadataSchema.parse(args));
       case "sf_query":
         return await handleQuery(sfQuerySchema.parse(args));
+
+      // Visualisation
+      case "sf_dependency_map":
+        return handleDependencyMap(sfDependencyMapSchema.parse(args));
 
       default:
         throw new Error(`Unknown tool: ${name}`);
