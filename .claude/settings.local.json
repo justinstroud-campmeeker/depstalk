@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(bun install:*)",
+      "Bash(bun pm:*)",
+      "Bash(npm view:*)",
+      "Bash(bun view:*)",
+      "Bash(bun add:*)",
+      "Bash(bun -e \"const t = await Bun.stdin.text\\(\\); const p = JSON.parse\\(t\\); console.log\\(JSON.stringify\\({exports: p.exports, main: p.main, module: p.module, types: p.types}, null, 2\\)\\)\")",
+      "Bash(grep -rn \"class Connection\\\\|export.*Connection\" node_modules/jsforce/lib/*.d.ts)",
+      "Bash(ls node_modules/jsforce/lib/describe*)",
+      "Bash(grep -rn \"DescribeSObjectResult\\\\|interface.*Field\\\\b\" node_modules/jsforce/lib/*.d.ts)",
+      "Bash(bun tsc:*)",
+      "Bash(bunx tsc:*)",
+      "Bash(bun x:*)",
+      "Bash(timeout 5 bun run index.ts)",
+      "Read(//c/Users/justi/AppData/Roaming/**)",
+      "Read(//c/Users/justi/AppData/Roaming/Claude/**)",
+      "Bash(bun --version)",
+      "Bash(where bun:*)",
+      "Read(//c/Users/justi/AppData/Local/Microsoft/WinGet/Links//**)"
+    ]
+  }
+}
